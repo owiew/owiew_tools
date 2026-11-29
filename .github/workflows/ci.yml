@@ -1,9 +1,11 @@
 name: CI
 
+# CI remoto SÓ antes do hml: manual (workflow_dispatch) ou em tag (hml-*, v*); o gate por commit é LOCAL.
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
-  pull_request:
+    tags: ['hml-*', 'v*']
+    paths-ignore: ['**/*.md', 'docs/**']
 
 permissions:
   contents: read
